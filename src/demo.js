@@ -37,7 +37,7 @@ export function demoYear() {
   return {
     demo: true,
     year, tz: 'UTC', days, partialLast: false,
-    profile: { username: 'lena.marlow', name: 'Lena Marlow', bio: '', avatar: '/demo/avatar.jpg', followers: 612, following: 804, closeFriends: 14, newFollows: 96, newFollowers: 71 },
+    profile: { username: 'lena.marlow', name: 'Lena Marlow', bio: '', avatar: `${import.meta.env?.BASE_URL || '/'}demo/avatar.jpg`, followers: 612, following: 804, closeFriends: 14, newFollows: 96, newFollowers: 71 },
     totals: {
       likes, reelsLiked: Math.round(likes * 0.73), postsLiked: likes - Math.round(likes * 0.73), watched: 1890, saved: sum(monthly.map((m) => m.saved)), storyViews: 4120,
       storyLikes: 310, emojiReactions: 48, polls: 21, quizzes: 3, comments: 186, likedComments: 240,
@@ -91,7 +91,7 @@ export function demoYear() {
     places: ['Lisbon', 'Porto'],
     linkDomains: [],
     storyMedia: [['story1', 'Jan 12'], ['story10', 'Feb 03'], ['story3', 'Apr 19'], ['story2', 'May 30'], ['story7', 'Jun 14'], ['story5', 'Jul 06'], ['story8', 'Jul 22'], ['story6', 'Aug 15'], ['story9', 'Sep 07'], ['story4', 'Oct 26']]
-      .map(([f, date]) => ({ uri: f, src: `/demo/${f}.jpg`, date })),
+      .map(([f, date]) => ({ uri: f, src: `${import.meta.env?.BASE_URL || '/'}demo/${f}.jpg`, date })),
     // oldest first, like the extractor returns them
     posts: [
       ['Jan 19', 'new year, same coffee order', 1, ['story10']],
@@ -103,6 +103,6 @@ export function demoYear() {
       ['Aug 30', 'canal days', 3, ['post5']],
       ['Oct 02', 'lisbon, again', 4, ['post2', 'story6']],
       ['Nov 16', 'pasta al limone, attempt #4', 1, ['post3']],
-    ].map(([date, caption, count, imgs]) => ({ date, caption, count, images: imgs.map((f) => `/demo/${f}.jpg`) })),
+    ].map(([date, caption, count, imgs]) => ({ date, caption, count, images: imgs.map((f) => `${import.meta.env?.BASE_URL || '/'}demo/${f}.jpg`) })),
   };
 }
