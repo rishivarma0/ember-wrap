@@ -75,7 +75,7 @@ const ghostBubbles = () => {
 export const slides = [
   // ---------------- Prologue ----------------
   {
-    id: 'cover', ch: 'Afterscroll', theme: 't-tomato', dur: 6.5,
+    id: 'cover', ch: 'Insta Wrap', theme: 't-tomato', dur: 6.5,
     needs: () => true,
     html: (D) => {
       const imgs = D.images.length >= 3 ? D.images : null;
@@ -89,14 +89,14 @@ export const slides = [
       <div class="grow"></div>
       <div class="cover-body">
         <div class="who" data-a>${avatar(D)}@${esc(D.profile.username || 'you')}</div>
-        <h1>${stretch('Afterscroll', 'cover-title')}<span class="reveal"><span class="cover-year">’${count(D.year % 100)}</span></span></h1>
+        <h1>${stretch('Insta Wrap', 'cover-title')}<span class="reveal"><span class="cover-year">’${count(D.year % 100)}</span></span></h1>
         <p class="p" data-a>${D.days >= 360 ? `What ${D.year} on Instagram left behind` : `What ${D.days} days of Instagram left behind`}, rebuilt from your own data.</p>
         <span class="cta" data-a>Tap to begin <i>&rarr;</i></span>
       </div>`;
     },
   },
   {
-    id: 'first', ch: 'Afterscroll', theme: 't-night', dur: 7,
+    id: 'first', ch: 'Insta Wrap', theme: 't-night', dur: 7,
     needs: (D) => !!D.first?.text && D.totals.dmSent >= 10,
     html: (D) => `
       <h2 class="h">${D.first.newYear ? `${reveal('Your year began')}${reveal(`at <span class="ac">${esc(D.first.time)}</span>.`)}` : `${reveal(`Your ${D.year} began`)}${reveal(`on <span class="ac">${esc(D.first.label)}</span>.`)}`}</h2>
@@ -530,7 +530,7 @@ export const slides = [
       const grid = cells.slice(0, Math.min(10, cells.length - (cells.length % 2)));   // 10 on tall screens; CSS drops the last row on short ones
       return `
       <div class="poster" id="poster" data-a>
-        <div class="pt"><div class="pt-l"><h2 class="h">Afterscroll<br><em>’${D.year % 100}</em></h2><span class="sig"><svg class="as-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="104" cy="92" r="56" fill="none" stroke="currentColor" stroke-width="30"/><g transform="translate(76 140.5) rotate(0)"><g stroke="var(--mark-gap, #f3efe6)" stroke-width="20" stroke-linejoin="round"><path d="M-5.35 -4.91L-25.83 24.21L-17.81 22.81L-16.41 30.83L4.07 1.71Z M-4.07 1.71L16.41 30.83L17.81 22.81L25.83 24.21L5.35 -4.91Z" fill="var(--mark-gap, #f3efe6)"/><path d="M0 -6.4C-10.24 -31.36 -36.48 -28.8 -35.2 -1.92C-34.24 19.84 -12.16 16.64 0 6.4Z M0 -6.4C10.24 -31.36 36.48 -28.8 35.2 -1.92C34.24 19.84 12.16 16.64 0 6.4Z" fill="var(--mark-gap, #f3efe6)"/><rect x="-9.28" y="-11.52" width="18.56" height="23.04" rx="5.44" fill="var(--mark-gap, #f3efe6)"/></g><path d="M-5.35 -4.91L-25.83 24.21L-17.81 22.81L-16.41 30.83L4.07 1.71Z M-4.07 1.71L16.41 30.83L17.81 22.81L25.83 24.21L5.35 -4.91Z" fill="var(--mark-bow, currentColor)"/><path d="M0 -6.4C-10.24 -31.36 -36.48 -28.8 -35.2 -1.92C-34.24 19.84 -12.16 16.64 0 6.4Z M0 -6.4C10.24 -31.36 36.48 -28.8 35.2 -1.92C34.24 19.84 12.16 16.64 0 6.4Z" fill="var(--mark-bow, currentColor)"/><path d="M-13.44 -4.48C-17.92 -16 -27.52 -14.72 -26.88 -2.56C-26.24 6.4 -18.56 5.76 -13.44 -4.48Z M13.44 -4.48C17.92 -16 27.52 -14.72 26.88 -2.56C26.24 6.4 18.56 5.76 13.44 -4.48Z" fill="var(--mark-gap, #f3efe6)"/><rect x="-9.28" y="-11.52" width="18.56" height="23.04" rx="5.44" fill="var(--mark-bow, currentColor)"/></g></svg>afterscroll.pages.dev</span></div>${avatar(D)}</div>
+        <div class="pt"><div class="pt-l"><h2 class="h">Insta Wrap<br><em>’${D.year % 100}</em></h2><span class="sig"><svg class="as-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="104" cy="92" r="56" fill="none" stroke="currentColor" stroke-width="30"/><g transform="translate(76 140.5) rotate(0)"><g stroke="var(--mark-gap, #f3efe6)" stroke-width="20" stroke-linejoin="round"><path d="M-5.35 -4.91L-25.83 24.21L-17.81 22.81L-16.41 30.83L4.07 1.71Z M-4.07 1.71L16.41 30.83L17.81 22.81L25.83 24.21L5.35 -4.91Z" fill="var(--mark-gap, #f3efe6)"/><path d="M0 -6.4C-10.24 -31.36 -36.48 -28.8 -35.2 -1.92C-34.24 19.84 -12.16 16.64 0 6.4Z M0 -6.4C10.24 -31.36 36.48 -28.8 35.2 -1.92C34.24 19.84 12.16 16.64 0 6.4Z" fill="var(--mark-gap, #f3efe6)"/><rect x="-9.28" y="-11.52" width="18.56" height="23.04" rx="5.44" fill="var(--mark-gap, #f3efe6)"/></g><path d="M-5.35 -4.91L-25.83 24.21L-17.81 22.81L-16.41 30.83L4.07 1.71Z M-4.07 1.71L16.41 30.83L17.81 22.81L25.83 24.21L5.35 -4.91Z" fill="var(--mark-bow, currentColor)"/><path d="M0 -6.4C-10.24 -31.36 -36.48 -28.8 -35.2 -1.92C-34.24 19.84 -12.16 16.64 0 6.4Z M0 -6.4C10.24 -31.36 36.48 -28.8 35.2 -1.92C34.24 19.84 12.16 16.64 0 6.4Z" fill="var(--mark-bow, currentColor)"/><path d="M-13.44 -4.48C-17.92 -16 -27.52 -14.72 -26.88 -2.56C-26.24 6.4 -18.56 5.76 -13.44 -4.48Z M13.44 -4.48C17.92 -16 27.52 -14.72 26.88 -2.56C26.24 6.4 18.56 5.76 13.44 -4.48Z" fill="var(--mark-gap, #f3efe6)"/><rect x="-9.28" y="-11.52" width="18.56" height="23.04" rx="5.44" fill="var(--mark-bow, currentColor)"/></g></svg>afterscroll.pages.dev</span></div>${avatar(D)}</div>
         <div class="grid">${grid.map(([k, v]) => `<div><small>${k}</small><b data-fit>${v}</b></div>`).join('')}</div>
         <div><small class="lbl">Type</small><div class="h type-name">${esc(D.archetype.name)}</div></div>
         <div class="foot"><span>@${esc(D.profile.username)}</span><span>${D.dmDaily.length && D.silentDays === 0 ? 'Not one silent day' : D.days >= 360 ? `${D.year}` : `${D.days} days`}</span></div>

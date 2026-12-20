@@ -80,7 +80,7 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
     fit(el);
   }
   hideBtn?.setAttribute('aria-pressed', 'false');
-  const chapterName = (ch) => (ch === 'Afterscroll' ? `Afterscroll ’${D.year % 100}` : ch);
+  const chapterName = (ch) => (ch === 'Insta Wrap' ? `Insta Wrap ’${D.year % 100}` : ch);
 
   const css = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
   const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -673,7 +673,7 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
     if (!raw) throw new Error('Could not render this card as a PNG.');
     const blob = await toStory(raw, node);
     if (canShareFiles) {
-      await navigator.share({ files: [new File([blob], name, { type: 'image/png' })], title: `Afterscroll ’${D.year % 100}` });
+      await navigator.share({ files: [new File([blob], name, { type: 'image/png' })], title: `Insta Wrap ’${D.year % 100}` });
       return 'shared';
     }
     const url = URL.createObjectURL(blob);

@@ -1,4 +1,4 @@
-// Afterscroll: landing → reading the export → ready → the story.
+// Insta Wrap: landing → reading the export → ready → the story.
 // Everything happens in this tab; the export is never uploaded anywhere.
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/instrument-sans/index.css';
@@ -194,18 +194,9 @@ function cleanup() {
   raw = null; D = null;
 }
 
-// ---------- credits ----------
-(function credits() {
-  const brand = CREDITS.brand?.url ? { label: `Follow ${CREDITS.brand.handle} on Instagram`, url: CREDITS.brand.url } : null;
-  const links = [brand, ...CREDITS.links].filter((l) => l && l.url);
-  const a = (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
-  $('makerName').textContent = `Built by ${CREDITS.name}.`;
-  $('starLink').href = CREDITS.repo;
-  $('socials').innerHTML = links.map((l) => `<li>${a(l)}</li>`).join('');
-  $('footBy').innerHTML = `Built by ${esc(CREDITS.name)} · <a href="${esc(CREDITS.repo)}" target="_blank" rel="noopener">Source on GitHub</a>${brand ? ` · ${a({ label: CREDITS.brand.handle, url: CREDITS.brand.url })}` : ''}`;
-  $('codeLink').href = CREDITS.repo;
-  $('readyBy').innerHTML = `Afterscroll is open source. Like it? <a href="${esc(CREDITS.repo)}" target="_blank" rel="noopener">Star it on GitHub</a>.`;
-})();
+// Local app information; no author promotions.
+$('codeLink').href = CREDITS.repo;
+$('readyBy').textContent = 'Your export stays in this browser.';
 
 // ---------- the hero phone plays real cards from the demo year ----------
 // Same slides, same motion as the story: a mini copy of the stage, drawn at the real 390px width and
@@ -269,7 +260,7 @@ async function copyLink() {
 document.querySelectorAll('[data-copy]').forEach((b) => (b.onclick = copyLink));
 document.querySelectorAll('[data-share]').forEach((b) => (b.onclick = async () => {
   if (navigator.share) {
-    try { await navigator.share({ title: 'Afterscroll', text: SHARE_TEXT, url: CREDITS.site }); track('site_shared', { method: 'sheet' }); }
+    try { await navigator.share({ title: 'Insta Wrap', text: SHARE_TEXT, url: CREDITS.site }); track('site_shared', { method: 'sheet' }); }
     catch (e) { if (e.name !== 'AbortError') copyLink(); }
   } else copyLink();
 }));
@@ -282,7 +273,7 @@ $('xLink').onclick = () => track('site_shared', { method: 'x' });
 $('remind').onclick = () => {
   const at = new Date(); at.setDate(at.getDate() + 1); at.setHours(19, 0, 0, 0);
   const stamp = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Afterscroll//EN', 'BEGIN:VEVENT',
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Insta Wrap//EN', 'BEGIN:VEVENT',
     `UID:${Date.now()}@afterscroll`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(at)}`, `DTEND:${stamp(new Date(at.getTime() + 15 * 60000))}`,
     'SUMMARY:Download your Instagram export',
     `DESCRIPTION:The download link expires 4 days after Instagram makes it. Then drop the zip on ${CREDITS.site}`,
