@@ -1,7 +1,5 @@
 name: Deploy all-time path only
 on:
-  push:
-    branches: [feature/all-time-wrapped]
   workflow_dispatch:
 permissions:
   contents: read

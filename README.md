@@ -1,5 +1,7 @@
 # Ember Wrap
 
+**New: [All-time Wrapped](https://emberwrap.tech/alltime/)** combines all dated years in an Instagram JSON export. Request an **All time** export from Instagram, download all ZIP parts, then open the all-time uploader. The yearly edition stays at [emberwrap.tech](https://emberwrap.tech/). Both editions process files in your browser. See [ALLTIME.md](ALLTIME.md) for capabilities and limits.
+
 Orange-and-black branding with an original ember-flame logo. Made with love by Rishi Varma.
 
 [Privacy policy](https://emberwrap.tech/privacy.html) · [Terms & conditions](https://emberwrap.tech/terms.html)

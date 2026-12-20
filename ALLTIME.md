@@ -1,6 +1,6 @@
 # Ember Wrap — All time preview
 
-Developed on `feature/all-time-wrapped`. The yearly app source and the main branch's application code are not changed by this feature.
+Developed on `feature/all-time-wrapped` and merged into `main` with owner approval. The yearly edition stays at `/`; the all-time uploader is at `/alltime/`. The yearly landing page includes export instructions and a link to the all-time uploader.
 
 Build: `npx vite build --config alltime.config.js`. Tests: `node --test tests/alltime.test.js`.
 
@@ -8,6 +8,6 @@ The all-time page reads all available dated years without the yearly edition's 2
 
 Use all ZIP parts of one JSON export together, or an unzipped folder. Overlapping independent exports can contain duplicate records and should not be mixed. File content stays in browser memory. Wait for Offline ready before disabling the network. Clear releases rendered data; downloaded files remain on the user's device.
 
-Deployment uses the existing successful main-branch Pages artifact and verifies the SHA-256 digest of every existing file after adding `/alltime/`. It does not rebuild, modify, or replace root-site files with feature-branch files. GitHub Pages publishes one artifact for the domain; this feature's workflow appends the new path to that artifact.
+The main Pages workflow builds both editions and publishes one artifact: the yearly site at the root and the separate all-time build under `/alltime/`. Future main deployments preserve both editions.
 
-Because the main workflow is intentionally left unchanged, a future yearly-site deployment can remove the all-time path. Rerun **Deploy all-time path only** afterward to append the feature to the new yearly artifact. A permanent combined workflow would require explicit approval to change the main deployment configuration.
+The earlier isolated feature workflow remains as a historical deployment helper. Normal releases use **Deploy Ember Wrap** from `main`.
