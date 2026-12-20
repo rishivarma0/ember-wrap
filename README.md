@@ -2,7 +2,7 @@
 
 Orange-and-black branding with an original ember-flame logo. Made with love by Rishi Varma.
 
-[Privacy policy](https://rishivarma0.github.io/instagram-wrapped/privacy.html) · [Terms & conditions](https://rishivarma0.github.io/instagram-wrapped/terms.html)
+[Privacy policy](https://emberwrap.tech/privacy.html) · [Terms & conditions](https://emberwrap.tech/terms.html)
 
 Wait for **Offline ready** in the top banner before enabling airplane mode or turning off Wi-Fi/mobile data. Keep the loaded tab open, then choose your export. Required processing and rendering modules are prepared in advance. A synthetic ZIP was verified through the real file picker with the browser offline.
 
@@ -10,7 +10,7 @@ Read [LOCAL-PRIVACY.md](LOCAL-PRIVACY.md) first for local setup and privacy chan
 
 Use it online or run it locally. Your Instagram export is processed inside your browser.
 
-**Open Ember Wrap: [rishivarma0.github.io/instagram-wrapped](https://rishivarma0.github.io/instagram-wrapped/)**
+**Open Ember Wrap: [emberwrap.tech](https://emberwrap.tech/)**
 
 Choose your Instagram JSON export ZIP (all parts together if split), wait for processing, choose a year, and press Play. Do not upload your export to this GitHub repository.
 
@@ -131,7 +131,7 @@ There is no application backend receiving your export. GitHub Pages serves the s
 
 ## Deployment
 
-The [GitHub Pages workflow](.github/workflows/pages.yml) builds and deploys changes pushed to `main`. The live address is **https://rishivarma0.github.io/instagram-wrapped/**. Only built application files are published. The Vite base path is configured for this repository, and the privacy policy remains active through an HTML Content Security Policy. No database, API keys, or server configuration is required.
+The [GitHub Pages workflow](.github/workflows/pages.yml) builds and deploys changes pushed to `main`. The live address is **https://emberwrap.tech/**. Only built application files are published. The Vite base path is configured for the root of the custom domain, and the privacy policy remains active through an HTML Content Security Policy. No database, API keys, or server configuration is required.
 
 ## License
 
