@@ -1,20 +1,19 @@
-# Instagram Wrapped — private local edition
+# Insta Wrap
 
 Read [LOCAL-PRIVACY.md](LOCAL-PRIVACY.md) first for local setup and privacy changes. Run `npm ci`, then `npm start`, and open http://127.0.0.1:5181. Google tracking and remote promotional badges are disabled in this edition. Keep personal exports outside this public repository.
 
-The following is the upstream Afterscroll documentation, retained for feature reference and attribution.
+Use it online or run it locally. Your Instagram export is processed inside your browser.
 
-**Try it: [afterscroll.pages.dev](https://afterscroll.pages.dev)**
+**Open Insta Wrap: [rishivarma0.github.io/instagram-wrapped](https://rishivarma0.github.io/instagram-wrapped/)**
 
-<a href="https://www.producthunt.com/products/afterscroll?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-afterscroll" target="_blank" rel="noopener noreferrer"><img alt="Afterscroll - Your Instagram Wrapped, built from your own data export | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1355100&amp;theme=light&amp;t=1796955410315"></a>
+Choose your Instagram JSON export ZIP (all parts together if split), wait for processing, choose a year, and press Play. Do not upload your export to this GitHub repository.
 
-**A free, private Instagram Wrapped: your Instagram year in review, rebuilt from your own data.** Instagram has no built-in Wrapped that counts your own activity for the year, so Afterscroll makes one from the data export Instagram lets every user download. Drop the export Instagram gives you and get a tap-through story: the hour you couldn't put the phone down, your number one chat, the emoji you sent most, the word you typed most, what the ad system thinks you are, and a poster to share.
 
-Everything runs in your browser. The zip is never uploaded, there is no server, no account and no AI. Google Analytics counts page visits and a few product actions (export submitted, report viewed, card downloaded/shared, and the steps of making a video: opened, started, paused, cancelled, finished, saved, failed, with the card IDs picked, how long it took and how far it got); it receives no filenames, account details, message content, or report data. Fonts are bundled with the page.
+**A free, private Instagram Wrapped: your Instagram year in review, rebuilt from your own data.** Instagram has no built-in Wrapped that counts your own activity for the year, so Insta Wrap makes one from the data export Instagram lets every user download. Drop the export Instagram gives you and get a tap-through story: the hour you couldn't put the phone down, your number one chat, the emoji you sent most, the word you typed most, what the ad system thinks you are, and a poster to share.
 
-If you like it, **[star the repo](https://github.com/salmanfaraj06/afterscroll)** so other people can find it.
+Everything runs in your browser. Your ZIP, messages, photos, and report are not uploaded by the app. No account or AI service is required. Google Analytics and Tag Manager are removed; the event adapter is disabled. Fonts and demo images are bundled, and the page security policy blocks external scripts, images, and connections.
 
-Built by Salman Faraj · [LinkedIn](https://www.linkedin.com/in/salmanfaraj/) · [GitHub](https://github.com/salmanfaraj06) · [Instagram](https://www.instagram.com/salmaaan.fr/)
+
 
 Independent project, not affiliated with Instagram or Meta.
 
@@ -63,15 +62,16 @@ The story has up to 23 cards in five chapters. Each card shows only when your ex
 
 1. In the Instagram app: your profile → **☰** → **Settings and activity** → **Meta Account** (Accounts Centre on some phones) → **Your information and permissions** → **Export your information** → **Create export**. On a computer, [this page](https://accountscenter.instagram.com/info_and_permissions/dyi/) goes straight there after you log in.
 2. Pick your Instagram profile, then **Export to device**.
-3. Before **Start export**, set **Format → JSON** (it starts on HTML, which Afterscroll can't read), **Date range → Last year** (or Custom from 1 January), and **Media quality → Low**.
+3. Before **Start export**, set **Format → JSON** (it starts on HTML, which Insta Wrap can't read), **Date range → Last year** (or Custom from 1 January), and **Media quality → Low**.
 4. When Instagram notifies you, go back to **Export your information** and tap **Download** within 4 days. Drop the zip on the page as it is. Exports split into several zips can be dropped together; an unzipped folder works too.
 
 ## Run it
 
 ```bash
-npm install
-npm run dev        # http://localhost:5180
-npm run build      # static site in dist/, host it anywhere
+npm ci
+npm start          # build and open at http://127.0.0.1:5181
+npm run dev        # development at http://127.0.0.1:5180
+npm run build      # static site in dist/
 ```
 
 `?demo` plays a fictional year without an export; `?demo&card=clock` jumps to one card.
@@ -117,11 +117,15 @@ The bars are a judgement of "a lot", not statistics about other people, so the c
 | `src/reel.js` | the video: card picker, frame-by-frame recorder, MP4 encoding (loaded only when asked for) |
 | `src/main.js` | landing page, reading progress, ready screen |
 | `src/demo.js` | the fictional demo year |
-| `src/credits.js` | author links shown on the page |
+| `src/credits.js` | app repository and site URL; no author promotions |
 
 ## Privacy
 
-There is no backend. The page reads the files with the File API, keeps the results in memory, and forgets them when the tab closes. Saving a card renders it to a PNG on your device, and saving the video makes the MP4 on your device too. Google Analytics records only coarse actions and the selected card ID; a completed share-sheet action does not tell us whether or where the image was later posted. Don't commit real exports to a fork: `private/` is git-ignored for local testing.
+There is no application backend receiving your export. GitHub Pages serves the static app, while the File API reads your selected files locally into memory. PNGs and MP4s are generated on your device. Sharing a card or video sends it to the destination you explicitly choose. A temporary session marker stores video card count and rendering progress only. Hosting can record ordinary page requests, but the app does not send export contents. Keep real exports outside the repository; `private/`, `exports/`, ZIP files, and MP4 files are ignored by Git. See [LOCAL-PRIVACY.md](LOCAL-PRIVACY.md) for details.
+
+## Deployment
+
+The [GitHub Pages workflow](.github/workflows/pages.yml) builds and deploys changes pushed to `main`. The live address is **https://rishivarma0.github.io/instagram-wrapped/**. Only built application files are published. The Vite base path is configured for this repository, and the privacy policy remains active through an HTML Content Security Policy. No database, API keys, or server configuration is required.
 
 ## License
 
