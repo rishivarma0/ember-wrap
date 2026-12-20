@@ -11,3 +11,11 @@ Use all ZIP parts of one JSON export together, or an unzipped folder. Overlappin
 The main Pages workflow builds both editions and publishes one artifact: the yearly site at the root and the separate all-time build under `/alltime/`. Future main deployments preserve both editions.
 
 The earlier isolated feature workflow remains as a historical deployment helper. Normal releases use **Deploy Ember Wrap** from `main`.
+
+## Mobile verification
+
+Mobile Chrome emulation was checked at 320×568, 360×800, 390×844, and 430×932. A synthetic multi-year ZIP containing JPEG photos was imported with the browser offline, all 23 supported animated cards were traversed, and cover/story/post images decoded successfully. Pause, name hiding, PNG download, and a full 28-second 1080×1920 MP4 render/download passed without page errors or external requests. The MP4 was approximately 10.8 MB for this fixture; duration and size vary with selected cards and content.
+
+The checks caught and fixed unloaded story fonts before the Offline ready signal and a Content Security Policy omission that blocked local blob-video previews. Native iPhone/Safari share sheets and older devices still need physical-device validation; unsupported video encoders continue to show the existing capability message.
+
+Optional repeatable QA: install `playwright-core` separately, then run `PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core/index.mjs TEST_URL=http://127.0.0.1:5184/alltime/ node tests/mobileAlltime.browser.mjs` against a combined build served locally. It uses fictional data and licensed demo images only, forces the download fallback, and writes a generated test MP4 to `/private/tmp/ember-mobile-alltime.mp4` by default. No real Instagram data is needed.

@@ -12,7 +12,7 @@ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let report=null,cards=[],at=0,busy=false;
 let animation=null,stopAnimation=null;
 const date=t=>new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeZone:tz}).format(t);
-Promise.all([import('@zip.js/zip.js'),import('html-to-image'),import('./reel.js'),import('mediabunny'),import('modern-screenshot'),document.fonts.ready]).then(()=>{$('offline').textContent='Offline ready — you can disable Wi-Fi/mobile data now, then choose your file. Keep this tab open.';$('offline').dataset.ready='true';}).catch(()=>{$('offline').textContent='Reconnect and reload to prepare offline ZIP tools.';});
+Promise.all([import('@zip.js/zip.js'),import('html-to-image'),import('./reel.js'),import('mediabunny'),import('modern-screenshot'),document.fonts.load('900 32px "Archivo Variable"'),document.fonts.load('500 18px "Instrument Sans Variable"')]).then(()=>{$('offline').textContent='Offline ready — you can disable Wi-Fi/mobile data now, then choose your file. Keep this tab open.';$('offline').dataset.ready='true';}).catch(()=>{$('offline').textContent='Reconnect and reload to prepare offline ZIP tools.';});
 const metrics=items=>'<div class="metrics">'+items.map(([n,label])=>`<div class="metric"><strong>${fmt(n)}</strong><span>${esc(label)}</span></div>`).join('')+'</div>';
 const list=items=>items.length?items.map(x=>`<div class="row"><span>${esc(x.name)}</span><b>${fmt(x.count)}</b></div>`).join(''):'<p>No matching records in this export.</p>';
 function render(r){

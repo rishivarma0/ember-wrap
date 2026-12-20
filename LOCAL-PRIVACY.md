@@ -12,4 +12,4 @@ Save generates files on your device. Share passes a selected report to the desti
 
 Never put real exports or reports in this public repository. See the [privacy policy](https://emberwrap.tech/privacy.html) and [terms](https://emberwrap.tech/terms.html).
 
-The upstream MIT copyright notice remains in [LICENSE](LICENSE), alongside attribution for Ember Wrap modifications. This legal notice is separate from application branding.
+The MIT license and copyright notice are in [LICENSE](LICENSE).
