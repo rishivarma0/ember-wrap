@@ -540,7 +540,7 @@ export async function openReel(D, slides, { hideNames = false, fileStem = 'after
     track('reel_ready', { render_s: Math.round(ms / 1000), size_mb: Math.round(blob.size / 1e5) / 10, cards: job.cards, paused_n: job.pauses, can_share: canShare ? 'yes' : 'no' });
     view(`
       <h2 class="reel-h" id="reelTitle">Your video is ready</h2>
-      <video class="reel-video" src="${url}" autoplay muted loop playsinline aria-label="Preview of your Insta Wrap video"></video>
+      <video class="reel-video" src="${url}" autoplay muted loop playsinline aria-label="Preview of your Ember Wrap video"></video>
       <p class="reel-p small">No sound, so you can add a song in Instagram.</p>
       <div class="reel-btns"><button class="btn" type="button" data-save>${canShare ? 'Share video' : 'Save video'}</button><button class="btn ghost" type="button" data-close>Done</button></div>`);
     const savedWith = (method) => ({ method, cards: job.cards, seconds_to_save: Math.round((performance.now() - job.readyAt) / 1000), save_n: ++job.saves });
@@ -549,7 +549,7 @@ export async function openReel(D, slides, { hideNames = false, fileStem = 'after
     on('[data-save]', async () => {
       if (canShare) {
         try {
-          await navigator.share({ files: [file], title: 'My Insta Wrap' });
+          await navigator.share({ files: [file], title: 'My Ember Wrap' });
           saved = true;
           track('reel_saved', savedWith('shared'));
         } catch (err) {

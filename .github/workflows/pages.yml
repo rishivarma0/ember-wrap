@@ -1,4 +1,4 @@
-name: Deploy Insta Wrap
+name: Deploy Ember Wrap
 on:
   push:
     branches: [main]

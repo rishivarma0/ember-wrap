@@ -1,15 +1,21 @@
-# Insta Wrap
+# Ember Wrap
+
+Orange-and-black branding with an original ember-flame logo. Made with love by Rishi Varma.
+
+[Privacy policy](https://rishivarma0.github.io/instagram-wrapped/privacy.html) · [Terms & conditions](https://rishivarma0.github.io/instagram-wrapped/terms.html)
+
+Wait for **Offline ready** in the top banner before enabling airplane mode or turning off Wi-Fi/mobile data. Keep the loaded tab open, then choose your export. Required processing and rendering modules are prepared in advance. A synthetic ZIP was verified through the real file picker with the browser offline.
 
 Read [LOCAL-PRIVACY.md](LOCAL-PRIVACY.md) first for local setup and privacy changes. Run `npm ci`, then `npm start`, and open http://127.0.0.1:5181. Google tracking and remote promotional badges are disabled in this edition. Keep personal exports outside this public repository.
 
 Use it online or run it locally. Your Instagram export is processed inside your browser.
 
-**Open Insta Wrap: [rishivarma0.github.io/instagram-wrapped](https://rishivarma0.github.io/instagram-wrapped/)**
+**Open Ember Wrap: [rishivarma0.github.io/instagram-wrapped](https://rishivarma0.github.io/instagram-wrapped/)**
 
 Choose your Instagram JSON export ZIP (all parts together if split), wait for processing, choose a year, and press Play. Do not upload your export to this GitHub repository.
 
 
-**A free, private Instagram Wrapped: your Instagram year in review, rebuilt from your own data.** Instagram has no built-in Wrapped that counts your own activity for the year, so Insta Wrap makes one from the data export Instagram lets every user download. Drop the export Instagram gives you and get a tap-through story: the hour you couldn't put the phone down, your number one chat, the emoji you sent most, the word you typed most, what the ad system thinks you are, and a poster to share.
+**A free, private Instagram Wrapped: your Instagram year in review, rebuilt from your own data.** Instagram has no built-in Wrapped that counts your own activity for the year, so Ember Wrap makes one from the data export Instagram lets every user download. Drop the export Instagram gives you and get a tap-through story: the hour you couldn't put the phone down, your number one chat, the emoji you sent most, the word you typed most, what the ad system thinks you are, and a poster to share.
 
 Everything runs in your browser. Your ZIP, messages, photos, and report are not uploaded by the app. No account or AI service is required. Google Analytics and Tag Manager are removed; the event adapter is disabled. Fonts and demo images are bundled, and the page security policy blocks external scripts, images, and connections.
 
@@ -62,7 +68,7 @@ The story has up to 23 cards in five chapters. Each card shows only when your ex
 
 1. In the Instagram app: your profile → **☰** → **Settings and activity** → **Meta Account** (Accounts Centre on some phones) → **Your information and permissions** → **Export your information** → **Create export**. On a computer, [this page](https://accountscenter.instagram.com/info_and_permissions/dyi/) goes straight there after you log in.
 2. Pick your Instagram profile, then **Export to device**.
-3. Before **Start export**, set **Format → JSON** (it starts on HTML, which Insta Wrap can't read), **Date range → Last year** (or Custom from 1 January), and **Media quality → Low**.
+3. Before **Start export**, set **Format → JSON** (it starts on HTML, which Ember Wrap can't read), **Date range → Last year** (or Custom from 1 January), and **Media quality → Low**.
 4. When Instagram notifies you, go back to **Export your information** and tap **Download** within 4 days. Drop the zip on the page as it is. Exports split into several zips can be dropped together; an unzipped folder works too.
 
 ## Run it
