@@ -1,0 +1,29 @@
+{
+  "name": "instagram-wrapped",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5181",
+    "check": "node scripts/check.mjs",
+    "edge": "node scripts/edge.mjs",
+    "audit": "node scripts/audit.mjs",
+    "population": "node scripts/population.mjs",
+    "start": "npm run build && npm run preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@zip.js/zip.js": "^2.25.1",
+    "html-to-image": "1.11.11",
+    "mediabunny": "1.66.3",
+    "modern-screenshot": "4.7.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.5"
+  },
+  "license": "MIT",
+  "repository": "github:rishivarma0/instagram-wrapped"
+}
