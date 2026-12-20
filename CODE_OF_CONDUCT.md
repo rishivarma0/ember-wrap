@@ -1,7 +1,7 @@
-# Code of conduct
+# Ember Wrap code of conduct
 
-This project follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+Ember Wrap is maintained by Rishi Varma. Be respectful, constructive, and considerate of different backgrounds and experience levels. Focus feedback on the work.
 
-In short: be kind, assume good faith, and keep it about the work. Harassment, personal attacks and posting other people's private data are not welcome.
+Harassment, threats, discriminatory conduct, personal attacks, impersonation, and publishing another person's private data are unacceptable. Never post Instagram exports, private messages, photos, or account credentials in discussions, issues, or pull requests.
 
-To report a problem, contact the maintainer, [Salman Faraj](https://github.com/salmanfaraj06), privately. Reports are kept confidential.
+Rishi Varma may remove inappropriate content or restrict participation to protect contributors. For concerns, use an available private contact on the [maintainer's profile](https://github.com/rishivarma0). For software vulnerabilities, follow [SECURITY.md](SECURITY.md). Share only the information needed to investigate; avoid public accusations or personal information.

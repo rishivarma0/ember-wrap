@@ -1,4 +1,4 @@
-# Accessibility
+# Ember Wrap accessibility
 
 We want everyone to be able to see their year, whatever device or assistive technology they use.
 
@@ -21,4 +21,4 @@ Recent versions of Chrome, Edge, Firefox and Safari on desktop and mobile.
 
 ## Report a barrier
 
-[Open an issue](https://github.com/salmanfaraj06/afterscroll/issues/new/choose) and tell us your device, browser, any assistive technology you use, and which card or screen is the problem.
+Open an issue in this repository for maintainer Rishi Varma. Include your device, browser, assistive technology, and affected screen. Use fictional examples and never attach private Instagram data.

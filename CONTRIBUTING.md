@@ -1,11 +1,11 @@
-# Contributing
+# Contributing to Ember Wrap
 
-Thanks for helping. Afterscroll is a static site with no backend, built with Vite and plain JavaScript.
+Ember Wrap is maintained by Rishi Varma. It is a static browser application built with Vite and JavaScript. Keep personal export processing local.
 
 ## Set up
 
 ```sh
-npm install
+npm ci
 npm run dev        # http://localhost:5180
 ```
 
@@ -27,4 +27,4 @@ npm run audit -- --demo  # every total matches its breakdown
 
 ## Reporting bugs and ideas
 
-Use the [issue templates](https://github.com/salmanfaraj06/afterscroll/issues/new/choose). For security problems, follow [SECURITY.md](SECURITY.md) instead.
+Use this repository's Issues tab for bugs and ideas. For security problems, follow [SECURITY.md](SECURITY.md). Never attach real export data.

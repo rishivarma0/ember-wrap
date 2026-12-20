@@ -1,24 +1,15 @@
-# Private local Instagram Wrapped
+# Ember Wrap privacy and local use
 
-This edition is based on salmanfaraj06/afterscroll at ed23b9c8c2005e5ebb73cd940d0916111711782c. The upstream MIT license and author attribution are retained.
+Ember Wrap is maintained by Rishi Varma. Open https://emberwrap.tech or run it locally with `npm ci` followed by `npm start`, then visit http://127.0.0.1:5181.
 
-## Run on your computer
+The app reads selected Instagram JSON exports in browser memory. No Google Analytics, Tag Manager, analytics cookies, or export-upload service is active. Fonts and processing libraries are bundled; the Content Security Policy restricts external connections.
 
-Install Node.js, then run `npm ci` once and `npm start` in this folder. Open http://127.0.0.1:5181. Stop with Ctrl+C. The server listens only on the local loopback address. You do not need an Instagram login, hosting account, database, or API key.
+Wait for **Offline ready** before turning off Wi-Fi/mobile data or enabling airplane mode. Keep the loaded tab open. Reopening or refreshing may require internet again.
 
-Select your Instagram JSON export ZIP or folder using the page. Keep that export in Downloads or another folder outside this repository. Never put real exports, screenshots, or reports into Git. This repository is public.
+Video generation stores a temporary session marker with card count and progress only. The app does not persist parsed exports or reports in localStorage or IndexedDB. Closing the tab releases its references; this is not a secure-erasure guarantee. Original exports, downloaded reports, browser history, extensions, and operating-system backups remain under your control.
 
-## Privacy changes
+Save generates files on your device. Share passes a selected report to the destination you choose. Review messages, names, photos, and statistics before sharing. Hosting may record ordinary page requests but the app does not transmit export contents.
 
-- Removed Google Tag Manager and its initialization script.
-- Replaced the analytics event adapter with a no-operation function. Existing UI event calls cannot send telemetry.
-- Removed third-party promotional badges, including the remote Product Hunt image.
-- Restricted Content Security Policy to local resources, blob URLs, and data URLs. External scripts, images, and network connections are blocked.
-- Disabled referrer disclosure and removed the upstream automatic deployment command.
-- Fonts, demo photos, ZIP reading, report rendering, and video encoding use bundled dependencies and local files.
+Never put real exports or reports in this public repository. See the [privacy policy](https://emberwrap.tech/privacy.html) and [terms](https://emberwrap.tech/terms.html).
 
-Export content is processed in browser memory. Video generation retains only a temporary session marker with card count/progress, which contains no messages, names, or images. Saving or sharing a report is an explicit action; sharing sends the selected report to the app you choose. Credits and help links can still navigate to external sites when you click them.
-
-After installing dependencies and starting the app, you can disconnect from the internet before selecting your export. Closing the tab releases the page's data; downloaded exports and reports remain on your disk until you delete them. Browser history, downloads, extensions, and operating-system backups are outside the app's control.
-
-The upstream README below describes the original project; this document takes precedence for this local edition's privacy and setup behavior.
+The upstream MIT copyright notice remains in [LICENSE](LICENSE), alongside attribution for Ember Wrap modifications. This legal notice is separate from application branding.

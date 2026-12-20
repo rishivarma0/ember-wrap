@@ -1,13 +1,17 @@
-# Security policy
+# Ember Wrap security policy
 
-Afterscroll runs entirely in your browser. Your export is read with the File API, kept in memory and never uploaded, so the main risks are a file that makes the page misbehave, or code that sends data somewhere it shouldn't.
+Ember Wrap is maintained by Rishi Varma. The live app is https://emberwrap.tech. Export files are processed in browser memory; analytics and export uploads are disabled.
 
 ## Supported versions
 
-Only the live site, [afterscroll.pages.dev](https://afterscroll.pages.dev), and the `main` branch get fixes.
+Security fixes target the latest `main` release. Experimental features are developed separately and should be treated as previews until verified.
 
-## Reporting a vulnerability
+## Report privately
 
-Please don't open a public issue. Report it privately through [GitHub's security advisories](https://github.com/salmanfaraj06/afterscroll/security/advisories/new) with steps to reproduce it. Don't include real export data: describe the file or make a fake one instead.
+Use this repository's **Security → Report a vulnerability** option when available. Do not disclose exploitable details in a public issue. Never attach real Instagram exports, messages, account names, credentials, or private photos. Provide a minimal fictional example, affected version, browser, expected behavior, and reproduction steps.
 
-Expect a reply within a week. Once it's fixed we'll credit you, unless you'd rather we didn't.
+Do not send reports to the original upstream maintainer: Ember Wrap is maintained independently. There is no guaranteed response time. If the private reporting option is unavailable, contact Rishi Varma through an available private contact on the maintainer's [GitHub profile](https://github.com/rishivarma0) before sending sensitive details.
+
+## Security boundaries
+
+A file picker selection is local processing, not an upload. Downloads remain on the user's device; explicit sharing passes the selected report to a chosen application. The host can receive ordinary website requests. Browser extensions, malicious devices, and content a user shares are outside the application's control. Keep dependencies reviewed, preserve the restrictive Content Security Policy, and never add trackers or export transmission.
