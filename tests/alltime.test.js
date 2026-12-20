@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {alltimeStats} from '../src/alltimeStats.js';
+const at=(y,m,d)=>Date.UTC(y,m-1,d,12);
+function fixture(){return {username:'fictional',fullName:'Owner',me:'Owner',exportedAt:at(2026,1,3),liked:[{timestamp:at(2024,2,1)/1000},{timestamp:at(2025,2,1)/1000}],saved:[],stories:[],comments:[],followers:[],following:[],threads:[{title:'Friend',participants:['Owner','Friend'],messages:[{t:at(2024,12,31),s:'Owner',c:'sunshine sunshine 🔥'},{t:at(2025,1,1),s:'Friend',c:'hello'},{t:at(2025,1,2),s:'Owner',c:'sunshine 🔥'}]}]};}
+test('combines different years, keeps days distinct and ranks chats across the full history',()=>{const r=alltimeStats(fixture());assert.deepEqual(r.years,[2024,2025]);assert.equal(r.totals.likes,2);assert.equal(r.totals.dmTotal,3);assert.equal(r.chats[0].count,3);assert.equal(r.chats[0].sent,2);assert.equal(r.emoji[0].count,2);assert.deepEqual(r.words[0],{name:'sunshine',count:3});assert.equal(r.firstMessage.t,at(2024,12,31));assert.equal(r.busiestMessageDays.length,3);assert.ok(r.spanDays>365);assert.equal(r.timeline.reduce((s,y)=>s+y.dmTotal,0),3);});
+test('uses the selected timezone at a year boundary',()=>{const r=fixture();r.liked=[];r.threads[0].messages=[{t:Date.UTC(2025,0,1,1),s:'Owner',c:'example'}];assert.deepEqual(alltimeStats(r,'America/Los_Angeles').years,[2024]);assert.deepEqual(alltimeStats(r,'Asia/Kolkata').years,[2025]);});
+test('does not require twenty records per year and supports a single observed day',()=>{const r=fixture();r.liked=[];r.threads[0].messages=[{t:at(2024,1,2),s:'Owner',c:'single'}];const d=alltimeStats(r);assert.equal(d.totals.dmTotal,1);assert.equal(d.spanDays,1);});
+test('rejects exports without dated records',()=>assert.throws(()=>alltimeStats({threads:[]}),/No dated activity/));

@@ -1,0 +1,53 @@
+name: Deploy all-time path only
+on:
+  push:
+    branches: [feature/all-time-wrapped]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://emberwrap.tech/alltime/
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/alltime.test.js
+      - run: npx vite build --config alltime.config.js
+      - name: Preserve existing yearly site exactly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          test "$run_id" != null
+          artifact_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | head -1)
+          test -n "$artifact_id"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > original.zip
+          mkdir original site
+          unzip -q original.zip -d original
+          tar -xf original/artifact.tar -C site
+          test -f site/index.html
+          (cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum) > root-before.sha256
+          mkdir -p site/alltime
+          cp -R dist-alltime/. site/alltime/
+          mv site/alltime/alltime.html site/alltime/index.html
+          (cd site && sha256sum --check ../root-before.sha256)
+          echo 'Existing root-site files verified unchanged.'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
