@@ -1,4 +1,4 @@
-# Afterscroll is a single public page. Everyone, including search engines and
+# Ember Wrap is a single public page. Everyone, including search engines and
 # AI assistants, is welcome to crawl it. The rule for "*" covers every bot;
 # the named groups below only make that explicit for AI crawlers.
 
@@ -38,4 +38,4 @@ User-agent: MistralAI-User
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://afterscroll.pages.dev/sitemap.xml
+Sitemap: https://emberwrap.tech/sitemap.xml

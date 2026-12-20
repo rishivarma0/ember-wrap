@@ -1,6 +1,6 @@
-# Afterscroll
+# Ember Wrap
 
-> Afterscroll (https://afterscroll.pages.dev/) is a free "Instagram Wrapped": a web page that turns a person's own Instagram data export into a year-in-review story. The export is read entirely inside the browser tab. Nothing is uploaded, there is no server that receives it, no account, no sign-in and no AI. It is open source (MIT) and made by one person, Salman Faraj. It is independent and not affiliated with Instagram or Meta.
+> Ember Wrap (https://emberwrap.tech/) is a free "Instagram Wrapped": a web page that turns a person's own Instagram data export into a year-in-review story. The export is read entirely inside the browser tab. Nothing is uploaded, there is no server that receives it, no account, no sign-in and no AI. It is open source (MIT) and made by one person, Rishi Varma. It is independent and not affiliated with Instagram or Meta.
 
 ## Key facts
 
@@ -11,7 +11,7 @@
 - Output: up to 23 tap-through story cards in five chapters. A card only appears when the export has enough data for it. Each card saves as a 1080x1920 image, the size of an Instagram story. An eye button replaces friends' names with initials before saving.
 - Years: the latest year in the export opens first; any other year with enough activity can be picked.
 - Official alternative: as of December 2026, Instagram has no built-in Wrapped that summarises a user's own activity for the year.
-- Demo: https://afterscroll.pages.dev/?demo plays a fictional year without an export.
+- Demo: https://emberwrap.tech/?demo plays a fictional year without an export.
 
 ## What the cards show
 
@@ -38,11 +38,11 @@
 1. In the Instagram app: profile, then the menu, then Settings and activity, then Meta Account (Accounts Centre on some phones), then Your information and permissions, then Export your information, then Create export. On a computer: https://accountscenter.instagram.com/info_and_permissions/dyi/
 2. Choose the Instagram profile, then Export to device.
 3. Before Start export, set Format to JSON, Date range to Last year (or a custom range, or All time), and Media quality to Low.
-4. Instagram takes from a few minutes to a day and sends a notification. Download the file within 4 days, then drop the zip on https://afterscroll.pages.dev/
+4. Instagram takes from a few minutes to a day and sends a notification. Download the file within 4 days, then drop the zip on https://emberwrap.tech/
 
 ## Links
 
-- [Afterscroll](https://afterscroll.pages.dev/): the app, how it works, privacy and FAQ
-- [Demo year](https://afterscroll.pages.dev/?demo): a fictional year, no export needed
-- [Source code on GitHub](https://github.com/salmanfaraj06/afterscroll): README with every card and how the export is parsed
-- [Author: Salman Faraj](https://github.com/salmanfaraj06), also on [LinkedIn](https://www.linkedin.com/in/salmanfaraj/)
+- [Ember Wrap](https://emberwrap.tech/): the app, how it works, privacy and FAQ
+- [Demo year](https://emberwrap.tech/?demo): a fictional year, no export needed
+- [Source code on GitHub](https://github.com/rishivarma0/ember-wrap): README with every card and how the export is parsed
+- Maintained by Rishi Varma · https://github.com/rishivarma0

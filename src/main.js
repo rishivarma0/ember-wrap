@@ -275,12 +275,12 @@ $('remind').onclick = () => {
   const at = new Date(); at.setDate(at.getDate() + 1); at.setHours(19, 0, 0, 0);
   const stamp = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ember Wrap//EN', 'BEGIN:VEVENT',
-    `UID:${Date.now()}@afterscroll`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(at)}`, `DTEND:${stamp(new Date(at.getTime() + 15 * 60000))}`,
+    `UID:${Date.now()}@emberwrap`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(at)}`, `DTEND:${stamp(new Date(at.getTime() + 15 * 60000))}`,
     'SUMMARY:Download your Instagram export',
     `DESCRIPTION:The download link expires 4 days after Instagram makes it. Then drop the zip on ${CREDITS.site}`,
     `URL:${CREDITS.site}`, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:Download your Instagram export', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'afterscroll-reminder.ics' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'emberwrap-reminder.ics' });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   track('reminder_added');
@@ -317,7 +317,7 @@ async function openPersona(id) {
 }
 
 // local testing hook: feed files in without the picker
-if (import.meta.env.DEV) window.__afterscrollApp = { open, openPersona, startDemo, startStory, ids: () => storyFor(D).map((s) => s.id), get D() { return D; } };
+if (import.meta.env.DEV) window.__emberwrapApp = { open, openPersona, startDemo, startStory, ids: () => storyFor(D).map((s) => s.id), get D() { return D; } };
 // Prepare lazy dependencies before offering offline processing.
 window.emberOfflineReady = Promise.all([
   import('@zip.js/zip.js'), import('html-to-image'), import('./reel.js'),

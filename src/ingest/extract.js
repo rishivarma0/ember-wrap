@@ -249,11 +249,11 @@ export function defaultYear(raw, tz) {
 }
 
 // ---------- 3. summarise one year ----------
-export function summarize(raw, { year, tz }) {
+export function summarize(raw, { year, tz, allTime = false, start, end }) {
   const clock = makeClock(tz);
-  const inYear = (t) => t > 0 && clock(t).y === year;
+  const inYear = (t) => t > 0 && (allTime ? t >= start && t <= end : clock(t).y === year);
   const ex = clock(raw.exportedAt);
-  const current = ex.y === year;
+  const current = !allTime && ex.y === year;
 
   const hourly = Array.from({ length: 24 }, () => new Counter());
   const weekday = new Array(7).fill(0);
@@ -308,7 +308,7 @@ export function summarize(raw, { year, tz }) {
 
   // the creator liked in the most separate months
   const monthsPer = new Map();
-  for (const x of liked) { const o = owner(x); if (!o) continue; if (!monthsPer.has(o)) monthsPer.set(o, new Set()); monthsPer.get(o).add(clock(tsOf(x)).mo); }
+  for (const x of liked) { const o = owner(x); if (!o) continue; if (!monthsPer.has(o)) monthsPer.set(o, new Set()); const c = clock(tsOf(x)); monthsPer.get(o).add(allTime ? `${c.y}-${c.mo}` : c.mo); }
   const loyal = [...monthsPer].sort((a, b) => b[1].size - a[1].size || likedBy.get(b[0]) - likedBy.get(a[0]))[0];
 
   // comments you wrote
@@ -380,12 +380,12 @@ export function summarize(raw, { year, tz }) {
       if (!prev || m.t - prev.t > GAP) { startsAll++; if (mine) startsMine++; }
       else if (m.s !== prev.s) (mine ? replyMe : replyThem).push(m.t - prev.t);
       prev = m;
-      const di = dayIndex(c.y, c.mo, c.d);
+      const di = allTime ? Date.UTC(c.y,c.mo,c.d)/864e5 : dayIndex(c.y, c.mo, c.d);
       if (di !== lastDay) { run = di === lastDay + 1 ? run + 1 : 1; lastDay = di; if (run > best) best = run; }
       if (m.c && !SYSTEM_LINE.test(m.c)) thLaughs += (m.c.toLocaleLowerCase().match(LAUGH_RE) || []).length;
       stamp(m.t, 'dms');
       dmDay.add(dayKey(c));
-      s.months.add(c.mo);
+      s.months.add(allTime ? `${c.y}-${c.mo}` : c.mo);
       if (m.reel) s.reels++;
       for (const [actor, r] of m.r || []) if (actor === me && r) myReactions.add(r);
       if (mine) {
@@ -443,10 +443,12 @@ export function summarize(raw, { year, tz }) {
   // how many days of this year the export covers
   const yearLen = Math.round((Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 864e5);
   const lastDay = Math.max(-1, ...[...daily.keys()].map((k) => { const [y, mo, d] = k.split('-').map(Number); return dayIndex(y, mo - 1, d); }));
-  const days = current ? Math.min(yearLen, Math.max(dayIndex(ex.y, ex.mo, ex.d), lastDay + 1, 1)) : yearLen;
+  const begin = allTime ? clock(start) : {y:year,mo:0,d:1};
+  const finish = allTime ? clock(end) : null;
+  const days = allTime ? Math.max(1,Math.round((Date.UTC(finish.y,finish.mo,finish.d)-Date.UTC(begin.y,begin.mo,begin.d))/864e5)+1) : current ? Math.min(yearLen, Math.max(dayIndex(ex.y, ex.mo, ex.d), lastDay + 1, 1)) : yearLen;
   const dmDaily = [];
   for (let k = 0; k < days; k++) { // always one entry per day, even with no messages
-    const d = new Date(Date.UTC(year, 0, 1 + k));
+    const d = new Date(Date.UTC(begin.y, begin.mo, begin.d + k));
     dmDaily.push(dmDay.get(`${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`) || 0);
   }
   const lastMonth = current ? ex.mo + 1 : 12;
@@ -456,12 +458,12 @@ export function summarize(raw, { year, tz }) {
   const storyImgs = myStories.filter((s) => isImg(s.uri) && raw.src?.resolve(s.uri)).sort((a, b) => tsOf(a) - tsOf(b));
   const step = Math.max(1, storyImgs.length / 18);
   const pickedStories = Array.from({ length: Math.min(18, storyImgs.length) }, (_, k) => storyImgs[Math.floor(k * step)]);
-  const short = (t) => { const c = clock(t); return `${MONTHS[c.mo]} ${pad(c.d)}`; };
+  const short = (t) => { const c = clock(t); return `${MONTHS[c.mo]} ${pad(c.d)}${allTime ? `, ${c.y}` : ''}`; };
 
   const firstC = first && clock(first.t);
 
   return {
-    year, tz,
+    year, tz, allTime, periodLabel: allTime ? 'All time' : String(year),
     days,
     partialLast: current && ex.d < 28,
     profile: {
@@ -507,7 +509,7 @@ export function summarize(raw, { year, tz }) {
     },
     words: myWords.top(20, 'w'),
     style: { me: myStyle.result(), circle: circleStyle.result() },
-    firstMessage: first ? { month: firstC.mo, day: firstC.d, time: `${pad(firstC.h)}:${pad(firstC.mi)}`, weekday: WEEKDAY_LONG[firstC.wd], text: first.text } : null,
+    firstMessage: first ? { year: firstC.y, month: firstC.mo, day: firstC.d, time: `${pad(firstC.h)}:${pad(firstC.mi)}`, weekday: WEEKDAY_LONG[firstC.wd], text: first.text } : null,
     camera: Object.fromEntries(camera),
     storyMonths,
     unfollowMonths,

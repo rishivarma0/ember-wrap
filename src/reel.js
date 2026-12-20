@@ -64,11 +64,11 @@ const holdFor = (id) => (id === 'type' ? HOLD.type : SETTLE[id] == null ? HOLD.m
 // the last card: where to make your own
 const OUTRO = {
   id: 'outro', ch: 'The mirror', theme: 't-tomato', dur: 0,
-  html: () => `
+  html: (D) => `
     <div class="grow"></div>
     <div class="outro">
       <h2 class="outro-h"><span class="reveal"><span data-stretch>Make</span></span><span class="reveal"><span data-stretch>yours.</span></span></h2>
-      <p class="p" data-a>Your Instagram year, rebuilt from your own data export. Free, and nothing is uploaded.</p>
+      <p class="p" data-a>Your Instagram ${D.allTime ? 'history' : 'year'}, rebuilt from your own data export. Free, and nothing is uploaded.</p>
       <span class="outro-url" data-a>${esc(SITE)}</span>
     </div>
     <div class="grow"></div>`,
@@ -429,7 +429,7 @@ let lastPicks = null; // the viewer's last choice, kept while the page is open
 // While a video is being made, a note ({ cards, pct }) sits in sessionStorage. If the tab is killed (a phone running
 // out of memory reloads the page) the note survives the reload, so the next time the picker opens we know it
 // happened, and how far it got.
-const RUNNING = 'afterscroll.reel';
+const RUNNING = 'emberwrap.reel';
 const setRunning = (info) => { try { info ? sessionStorage.setItem(RUNNING, JSON.stringify(info)) : sessionStorage.removeItem(RUNNING); } catch { /* storage off */ } };
 const takeKilled = () => {
   try {
@@ -440,7 +440,7 @@ const takeKilled = () => {
     return info && typeof info === 'object' ? info : {};
   } catch { return null; }
 };
-export async function openReel(D, slides, { hideNames = false, fileStem = 'afterscroll' } = {}) {
+export async function openReel(D, slides, { hideNames = false, fileStem = 'emberwrap' } = {}) {
   if (open) return;
   open = true;
   const inApp = IN_APP.test(navigator.userAgent);

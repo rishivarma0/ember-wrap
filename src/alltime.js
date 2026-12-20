@@ -1,12 +1,18 @@
+import '@fontsource-variable/archivo/wdth.css';
+import './style.css';
+import './ember.css';
 import './alltime.css';
 import {zipSource,fileSource} from './ingest/source.js';
 import {load} from './ingest/extract.js';
 import {alltimeStats} from './alltimeStats.js';
+import {prepareAlltimeStory} from './alltimeStory.js';
+import {play as playAnimated} from './player.js';
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let report=null,cards=[],at=0,busy=false;
+let animation=null,stopAnimation=null;
 const date=t=>new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeZone:tz}).format(t);
-import('@zip.js/zip.js').then(()=>{$('offline').textContent='Offline ready — you can disable Wi-Fi/mobile data now, then choose your file. Keep this tab open.';$('offline').dataset.ready='true';}).catch(()=>{$('offline').textContent='Reconnect and reload to prepare offline ZIP tools.';});
+Promise.all([import('@zip.js/zip.js'),import('html-to-image'),import('./reel.js'),import('mediabunny'),import('modern-screenshot'),document.fonts.ready]).then(()=>{$('offline').textContent='Offline ready — you can disable Wi-Fi/mobile data now, then choose your file. Keep this tab open.';$('offline').dataset.ready='true';}).catch(()=>{$('offline').textContent='Reconnect and reload to prepare offline ZIP tools.';});
 const metrics=items=>'<div class="metrics">'+items.map(([n,label])=>`<div class="metric"><strong>${fmt(n)}</strong><span>${esc(label)}</span></div>`).join('')+'</div>';
 const list=items=>items.length?items.map(x=>`<div class="row"><span>${esc(x.name)}</span><b>${fmt(x.count)}</b></div>`).join(''):'<p>No matching records in this export.</p>';
 function render(r){
@@ -30,7 +36,8 @@ function render(r){
 async function processSource(source){
   $('status').textContent='Reading your export on this device…';
   const raw=await load(source,({step,done,total})=>{$('status').textContent=`Reading ${step}: ${fmt(done)} / ${fmt(total)}`;});
-  report=alltimeStats(raw,tz);render(report);$('status').textContent='Your all-time Wrapped is ready. Nothing was uploaded.';
+  stopAnimation?.();animation?.release();
+  report=alltimeStats(raw,tz);animation=await prepareAlltimeStory(raw,report);render(report);$('status').textContent='Your animated all-time Wrapped is ready. Nothing was uploaded.';
 }
 async function run(getSource){if(busy)return;busy=true;for(const id of ['choose','folder','demo'])$(id).disabled=true;
   try{await processSource(await getSource());}catch(e){$('status').textContent=`Could not read this export: ${e.code==='html'?'Please request JSON format instead of HTML.':e.message||'Try a fresh Instagram JSON export.'}`;}
@@ -43,8 +50,11 @@ $('demo').onclick=()=>run(async()=>{
   const [{fakeExport},{makeSource}]=await Promise.all([import('./dev/fakeExport.js'),import('./ingest/source.js')]);
   return makeSource(fakeExport({seed:37,year:2026,previousYear:0.5,likes:400,threads:4,dms:2500,posts:10}),['fictional-demo']);
 });
-$('clear').onclick=()=>{report=null;cards=[];$('cards').replaceChildren();$('story-card').replaceChildren();$('who').textContent='';$('range').textContent='';$('status').textContent='';$('results').hidden=true;$('intro').hidden=false;};
-function showCard(){const [title,body]=cards[at];$('story-card').innerHTML=`<article class="card"><p class="eyebrow">EMBER WRAP · ALL TIME</p><h2>${esc(title)}</h2>${body}</article>`;$('counter').textContent=`${at+1} / ${cards.length}`;$('prev').disabled=at===0;$('next').textContent=at===cards.length-1?'Finish':'Next →';}
-$('play').onclick=()=>{at=0;showCard();$('story').showModal();};$('close').onclick=()=>$('story').close();$('prev').onclick=()=>{if(at>0){at--;showCard();}};$('next').onclick=()=>{if(at<cards.length-1){at++;showCard();}else $('story').close();};
-$('story').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){$('next').click();e.preventDefault();}if(e.key==='ArrowLeft'){$('prev').click();e.preventDefault();}});
-$('save').onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ember-wrap-all-time.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);};
+$('clear').onclick=()=>{stopAnimation?.();stopAnimation=null;animation?.release();animation=null;report=null;cards=[];$('cards').replaceChildren();$('who').textContent='';$('range').textContent='';$('status').textContent='';$('results').hidden=true;$('intro').hidden=false;};
+$('play').onclick=()=>{
+  if(!animation)return;
+  $('player').hidden=false;document.documentElement.className='playing';
+  stopAnimation?.();stopAnimation=playAnimated(animation.D,animation.slides,{onExit:()=>{stopAnimation?.();stopAnimation=null;$('player').hidden=true;document.documentElement.className='';}});
+  $('stage').focus({preventScroll:true});
+};
+$('savejson').onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ember-wrap-all-time.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);};

@@ -80,7 +80,7 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
     fit(el);
   }
   hideBtn?.setAttribute('aria-pressed', 'false');
-  const chapterName = (ch) => (ch === 'Ember Wrap' ? `Ember Wrap ’${D.year % 100}` : ch);
+  const chapterName = (ch) => (ch === 'Ember Wrap' ? D.allTime ? 'Ember Wrap · All time' : `Ember Wrap ’${D.year % 100}` : ch);
 
   const css = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
   const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -167,7 +167,7 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
     // the year as one ridge, drawn left to right
     ridge(svg) {
       const W = svg.clientWidth, H = svg.clientHeight;
-      const m = D.monthly, n = m.length;
+      const m = D.allTime ? D.yearlyRidge : D.monthly, n = m.length;
       const pad = { l: 4, r: 4, t: 34, b: 24 };
       const max = Math.max(...m.map((x) => x.all));
       const X = (k) => pad.l + (k * (W - pad.l - pad.r)) / (n - 1);
@@ -336,6 +336,13 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
     // a wall calendar of the year, one square per day, shaded by messages
     calendar(svg) {
       const W = svg.clientWidth, H = svg.clientHeight;
+      if (D.allTime) {
+        const rows=D.annualTimeline||[], max=Math.max(1,...rows.map(r=>r.dmTotal));
+        const step=Math.max(1,rows.length), h=Math.min(36,(H-30)/step);
+        svg.innerHTML=rows.map((r,k)=>`<g data-month="${k}"><text x="0" y="${k*h+18}" fill="currentColor" font-size="13">${r.year}</text><rect x="48" y="${k*h+5}" width="${Math.max(2,r.dmTotal/max*(W-110))}" height="${Math.max(3,h-10)}" rx="3" fill="var(--ac)"/><text x="${W-2}" y="${k*h+18}" text-anchor="end" fill="currentColor" font-size="11">${fmt(r.dmTotal)}</text></g>`).join('');
+        if(!reduced)svg.querySelectorAll('g').forEach((g,k)=>g.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:650,delay:B+k*80,fill:'both',easing:expo}));
+        return;
+      }
       const days = D.dmDaily || [];
       const max = Math.max(1, ...days), peak = days.indexOf(max);
       const gap = 10, labelH = 17;
@@ -673,7 +680,7 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
     if (!raw) throw new Error('Could not render this card as a PNG.');
     const blob = await toStory(raw, node);
     if (canShareFiles) {
-      await navigator.share({ files: [new File([blob], name, { type: 'image/png' })], title: `Ember Wrap ’${D.year % 100}` });
+      await navigator.share({ files: [new File([blob], name, { type: 'image/png' })], title: D.allTime ? 'Ember Wrap · All time' : `Ember Wrap ’${D.year % 100}` });
       return 'shared';
     }
     const url = URL.createObjectURL(blob);
@@ -682,7 +689,7 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     return 'saved';
   }
-  const fileName = (what) => `afterscroll-${D.year}-${(D.profile.username || 'me').replace(/[^\w.-]/g, '')}-${what}.png`;
+  const fileName = (what) => `ember-wrap-${D.allTime ? 'all-time' : D.year}-${(D.profile.username || 'me').replace(/[^\w.-]/g, '')}-${what}.png`;
 
   function wireSummary(el) {
     el.querySelector('#again').addEventListener('click', (e) => { e.stopPropagation(); go(0); });
@@ -798,7 +805,7 @@ export function play(D, slides, { onExit, start, mini = false, els = null, clock
   });
   if (!clock) ro.observe(stage); // a recorder's stage never resizes, and a redraw on real time would break its frames
 
-  if (!mini) window.__afterscroll = { go, slides: slides.map((s) => s.id) }; // debug hook for layout checks
+  if (!mini) window.__emberwrap = { go, slides: slides.map((s) => s.id) }; // debug hook for layout checks
 
   // preload images and fonts, then start
   if (autoStart) {
