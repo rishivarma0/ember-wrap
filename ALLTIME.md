@@ -14,6 +14,10 @@ The earlier isolated feature workflow remains as a historical deployment helper.
 
 ## Mobile verification
 
+### Follow-up saved for later
+
+Owner reported that trying to scroll an animated card advances to the next slide instead. Review touch/pointer gesture handling so vertical scrolling within long card content is distinct from tap-to-advance, while keeping horizontal navigation and hold-to-pause. Do not treat this as fixed; the owner deferred this interaction change.
+
 Mobile Chrome emulation was checked at 320×568, 360×800, 390×844, and 430×932. A synthetic multi-year ZIP containing JPEG photos was imported with the browser offline, all 23 supported animated cards were traversed, and cover/story/post images decoded successfully. Pause, name hiding, PNG download, and a full 28-second 1080×1920 MP4 render/download passed without page errors or external requests. The MP4 was approximately 10.8 MB for this fixture; duration and size vary with selected cards and content.
 
 The checks caught and fixed unloaded story fonts before the Offline ready signal and a Content Security Policy omission that blocked local blob-video previews. Native iPhone/Safari share sheets and older devices still need physical-device validation; unsupported video encoders continue to show the existing capability message.
